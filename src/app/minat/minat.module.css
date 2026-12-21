@@ -1,0 +1,93 @@
+.layout {
+  display: grid;
+  min-height: 100svh;
+  grid-template-rows: auto 1fr;
+  background: white;
+}
+
+.panel {
+  background: var(--glacier-midnight);
+  color: white;
+  font-size: 24px;
+  padding: 18px 20px;
+}
+
+.intro { display: none; }
+
+.layout h1 {
+  font-size: clamp(27px, 4.6vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.example {
+  display: flex;
+  gap: 12px;
+  margin-block: 28px;
+  padding: 16px;
+  background: var(--glacier-ice);
+  border: 1px solid #a1d4ff;
+  border-radius: 12px;
+  color: var(--glacier-deep);
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+.example svg { flex: none; color: var(--glacier-blue); }
+
+.layout textarea {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--glacier-deep);
+  border-radius: 10px;
+  background: #f6faff;
+  resize: vertical;
+  min-height: 112px;
+}
+
+.layout textarea::placeholder { color: #526986; }
+.layout textarea:focus { background: white; }
+.layout textarea[aria-invalid="true"] { border-color: #b42318; }
+.layout button { cursor: pointer; }
+.layout form button { background: var(--glacier-deep); color: white; }
+.layout form button:hover { background: var(--glacier-midnight); }
+.layout :focus-visible { outline: 3px solid var(--glacier-blue); outline-offset: 3px; }
+.results { padding-block: 8px; color: var(--glacier-deep); }
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: 1fr;
+  }
+
+  .panel {
+    display: grid;
+    grid-template-rows: auto 1fr min(28svh, 19vw);
+    padding: min(9svh, 5vw) 5vw 0;
+    font-size: clamp(28px, 2.6vw, 38px);
+    background:
+      url(/minat.svg) bottom right / 100% min(28svh, 16vw) no-repeat,
+      radial-gradient(ellipse at bottom right, #10366b, transparent 60%),
+      var(--glacier-midnight);
+  }
+
+  .intro {
+    display: block;
+    align-self: center;
+    padding-block: 40px 0;
+    font-size: clamp(38px, 3.4vw, 60px);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+
+  .intro p + p {
+    text-wrap: balance;
+    margin-top: 24px;
+    max-width: 36ch;
+    color: var(--glacier-ice);
+    font-size: clamp(16px, 1.2vw, 19px);
+    line-height: 1.55;
+    letter-spacing: normal;
+  }
+}

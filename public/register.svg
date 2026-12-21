@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1008 915" fill="none">
+ <defs>
+  <linearGradient id="fade" x2="0" y2="1">
+   <stop stop-color="#5baff9" stop-opacity=".08"/><stop offset="1" stop-color="#5baff9" stop-opacity=".48"/>
+  </linearGradient>
+ </defs>
+ <path stroke="url(#fade)" stroke-width="7" d="M777 60h345v76h-345z m0 0l130 -54m215 54l130 -54 M647 190h345v76h-345z m0 0l130 -54m215 54l130 -54 M517 320h345v76h-345z m0 0l130 -54m215 54l130 -54 M387 450h345v76h-345z m0 0l130 -54m215 54l130 -54 M257 580h345v76h-345z m0 0l130 -54m215 54l130 -54 M127 710h345v76h-345z m0 0l130 -54m215 54l130 -54 M-3 840h345v76h-345z m0 0l130 -54m215 54l130 -54 M907 6h150"/>
+</svg>

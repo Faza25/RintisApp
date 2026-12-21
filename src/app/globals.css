@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  --glacier-midnight: #0a1f44;
+  --glacier-deep: #0d3e7c;
+  --glacier-blue: #1579e6;
+  --glacier-ice: #eaf6ff;
+}
+
+body {
+  font-family: "Inter Variable", system-ui, sans-serif;
+  color: var(--glacier-midnight);
+}
+
+.auth {
+  display: grid;
+  min-height: 100svh;
+  grid-template-rows: auto 1fr;
+  background: linear-gradient(
+    176deg,
+    var(--glacier-midnight) 38px,
+    var(--glacier-deep) 62px,
+    #92c4ef 88px,
+    var(--glacier-ice) 112px,
+    white 156px
+  );
+}
+
+.auth ::selection { color: var(--glacier-midnight); background: #b9deff; }
+
+.brand {
+  color: white;
+  padding: 20px 20px 40px;
+  font-size: 24px;
+  letter-spacing: -.025em;
+}
+
+.logo {
+  width: 1.25em;
+  aspect-ratio: 94 / 108;
+  /* Kompensasi ruang transparan di sekeliling logo asli. */
+  background: url("/logo1_rintis.png") 58% 54% / 145% auto no-repeat;
+}
+
+.auth h1 {
+  font-size: clamp(32px, 4vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.auth label { font-size: 15px; line-height: 20px; }
+
+.auth input, .auth button {
+  width: 100%;
+  border-radius: 10px;
+  min-height: 50px;
+  padding: 12px 16px;
+}
+
+.auth input {
+  border: 1px solid #748ba7;
+  background: #f6faff;
+  caret-color: var(--glacier-deep);
+}
+
+.auth input::placeholder { color: #526986; }
+.auth input:hover { border-color: var(--glacier-deep); }
+.auth input:focus { background: white; border-color: var(--glacier-blue); }
+.auth input[aria-invalid="true"] { border-color: #b42318; background: #fff8f7; }
+
+.auth button {
+  background: var(--glacier-deep);
+  color: white;
+  cursor: pointer;
+}
+
+.auth button:hover { background: #0b3266; }
+.auth button:active { background: var(--glacier-midnight); }
+
+.auth .social-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 4px;
+  border: 1px solid #9bb2cc;
+  background: white;
+  color: var(--glacier-midnight);
+  font-size: 14px;
+  font-weight: 600;
+}
+.auth .social-button:enabled:hover {
+  border-color: var(--glacier-deep);
+  background: var(--glacier-ice);
+}
+.auth .social-button:disabled {
+  cursor: not-allowed;
+  background: #f6faff;
+  color: #526986;
+}
+@media (max-width: 419px), (min-width: 1024px) and (max-width: 1100px) {
+  .auth .social-button { flex-direction: column; gap: 4px; font-size: 13px; }
+}
+
+.auth a {
+  display: inline-block;
+  padding: 11px 4px;
+  margin: -11px -4px;
+  font-weight: 600;
+  color: var(--glacier-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth a:hover { text-decoration-thickness: 2px; }
+.auth :focus-visible { outline: 3px solid var(--glacier-blue); outline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .auth main {
+    align-items: start;
+    padding-top: clamp(40px, 8svh, 80px);
+  }
+}
+
+@media (min-width: 1024px) {
+  body:has(.auth) {
+    display: grid;
+    min-height: 100svh;
+    place-items: center;
+    padding: clamp(24px, 5vh, 64px) 4vw;
+    background: var(--glacier-ice);
+  }
+
+  .auth {
+    width: min(100%, 1120px);
+    min-height: clamp(620px, 80svh, 728px);
+    grid-template-columns: 49% 1fr;
+    grid-template-rows: 1fr;
+    overflow: hidden;
+    border-radius: 20px;
+    background: white;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 44px;
+    padding: 48px 21% 48px 7%;
+    text-align: center;
+    background:
+      url(/auth-wave.svg) right -1px center / 20% 100% no-repeat,
+      linear-gradient(165deg, var(--glacier-midnight), var(--glacier-deep) 52%, var(--glacier-blue));
+  }
+
+  .brand > :first-child {
+    flex-direction: column;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .auth .logo { width: 76px; }
+
+  .intro {
+    font-size: clamp(30px, 2.7vw, 38px);
+    line-height: 1.16;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+
+  .intro span { display: block; color: #b9deff; }
+
+  .intro p + p {
+    margin-top: 16px;
+    max-width: 33ch;
+    color: var(--glacier-ice);
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: normal;
+  }
+
+  .auth main { padding-inline: 7% 12%; }
+  .auth h1 { font-size: 32px; }
+}
