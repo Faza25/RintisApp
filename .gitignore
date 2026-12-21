@@ -1,12 +1,35 @@
+# Dependensi dan hasil build
 node_modules/
 .next/
+/out/
+/dist/
 next-env.d.ts
 *.tsbuildinfo
+
+# Konfigurasi lokal dan kunci pribadi
 .env*
 !.env.example
+.vercel/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Hasil pengujian dan log
 test-results/
 playwright-report/
-.TECH_STACK.md 
-.PRD.md
-.AGENTS.md
-.DESIGN.md
+blob-report/
+coverage/
+*.log
+
+# Dokumentasi dan referensi desain lokal
+*.md
+*.markdown
+/step2.jpeg
+
+# Pengaturan editor dan sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
