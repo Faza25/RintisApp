@@ -25,6 +25,7 @@ coverage/
 # Dokumentasi dan referensi desain lokal
 *.md
 *.markdown
+!/README.md
 /step2.jpeg
 
 # Pengaturan editor dan sistem operasi
