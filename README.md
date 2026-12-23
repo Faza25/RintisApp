@@ -1,6 +1,6 @@
 # Rintis
 
-Platform belajar pemrograman web melalui proyek dan misi kecil.
+Platform belajar melalui proyek dan misi kecil.
 
 Better Auth mengelola akun email dan kata sandi serta sesi di PostgreSQL Supabase. Akun yang masuk membuka [Eksplorasi minat](http://localhost:3000/minat), tahap belajar pertama yang tersedia. Contoh proyek masih berasal dari daftar lokal. Cerita minat belum disimpan.
 
