@@ -10,7 +10,7 @@ const providers = Object.keys(names) as Provider[];
 
 function ProviderIcon({ provider }: { provider: Provider }) {
   return (
-    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
       {provider === "google" ? (
         <>
           <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.6-5.1 3.6-8.8Z"/>
@@ -74,12 +74,7 @@ export default function SocialLogin({ register, enabled }: {
   }
 
   return (
-    <div className="mt-5">
-      <div className="mb-4 flex items-center gap-3 text-sm text-[#435574]">
-        <span className="h-px flex-1 bg-[#cad8e8]" />
-        atau lanjutkan dengan
-        <span className="h-px flex-1 bg-[#cad8e8]" />
-      </div>
+    <div className="mt-5 border-t border-[#cad8e8] pt-5">
       <div className="grid grid-cols-3 gap-2">
         {providers.map(provider => (
           <button type="button" key={provider} className="social-button"
@@ -87,15 +82,11 @@ export default function SocialLogin({ register, enabled }: {
             aria-label={"Lanjutkan dengan " + names[provider] + (enabled[provider] ? "" : " (belum tersedia)")}
             onClick={() => start(provider)}>
             <ProviderIcon provider={provider} />
-            {names[provider]}
           </button>
         ))}
       </div>
       {pending && <p role="status" className="mt-3 text-center text-sm">Membuka {names[pending]}…</p>}
       {message && <p role="alert" className="mt-3 text-sm text-[#b42318]">{message}</p>}
-      {!providers.some(provider => enabled[provider]) && (
-        <p className="mt-3 text-center text-sm text-[#435574]">Login sosial belum tersedia. Gunakan email dan kata sandi.</p>
-      )}
     </div>
   );
 }

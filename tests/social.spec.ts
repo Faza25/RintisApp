@@ -13,7 +13,10 @@ for (const [name, host] of providers) {
     await page.goto(path);
     const callback = baseURL + "/api/auth/callback/" + provider;
     await page.route("https://" + host + "/**", route => route.fulfill({ body: "OAuth" }));
-    await page.getByRole("button", { name: "Lanjutkan dengan " + name }).click();
+    const button = page.getByRole("button", { name: "Lanjutkan dengan " + name });
+    await expect(button).toHaveText("");
+    await expect(button.locator("svg")).toBeVisible();
+    await button.click();
     await page.waitForURL("https://" + host + "/**");
     const params = new URL(page.url()).searchParams;
     expect(params.get("client_id")).toBe(provider + "-test");

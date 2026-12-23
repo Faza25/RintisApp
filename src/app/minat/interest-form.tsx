@@ -1,24 +1,20 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { Arrow } from "@/components/learning-icons";
 import styles from "./minat.module.css";
+import { saveStory } from "./actions";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
-function exampleIdeas(story: string) {
-  if (/minecraft|crafting/i.test(story)) {
-    return ["Daftar bahan Minecraft yang bisa dicentang saat bahan terkumpul.", "Kalkulator jumlah bahan untuk membuat beberapa alat sekaligus."];
-  }
-  if (/uang|pengeluaran|belanja|anggaran/i.test(story)) {
-    return ["Catatan pengeluaran yang menghitung total harian.", "Kalkulator sisa anggaran belanja mingguan."];
-  }
-  return ["Jurnal kegiatan yang bisa kamu telusuri berdasarkan tanggal.", "Daftar persiapan dengan penanda untuk setiap langkah yang sudah selesai."];
-}
-
-export default function InterestForm() {
+export default function InterestForm({ initial = "", revision }: { initial?: string; revision?: string }) {
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
+  const [storyText, setStoryText] = useState(initial);
   const input = useRef<HTMLTextAreaElement>(null);
   const [error, setError] = useState("");
-  const [ideas, setIdeas] = useState<string[]>([]);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const story = input.current!.value.trim();
     if (!story || !/\p{L}/u.test(story) || story.split(/\s+/).length < 2) {
@@ -26,39 +22,53 @@ export default function InterestForm() {
       input.current?.focus();
       return;
     }
-    setIdeas(exampleIdeas(story));
+    if (pending) return;
+    setPending(true);
+    try {
+      const failure = await saveStory(story, revision);
+      if (!failure) {
+        router.push("/proyek");
+        return;
+      }
+      setError(failure);
+    } catch {
+      setError("Gagal menyimpan cerita. Periksa koneksi lalu coba lagi.");
+    }
+    setPending(false);
   }
 
   return (
     <form onSubmit={submit} noValidate>
-      <label htmlFor="story" className="font-semibold">Ceritakan minatmu</label>
+      <div className="flex items-baseline justify-between gap-2">
+        <label htmlFor="story" className="font-semibold">Ceritakan minatmu</label>
+        <span className="text-sm text-[#526581] tabular-nums">{storyText.length} / 1.500</span>
+      </div>
       <textarea
         id="story"
+        className={styles.story}
         ref={input}
         rows={4}
         required
         placeholder="Tulis hobi, game favorit, atau hal yang sering bikin repot…"
         aria-invalid={!!error}
         aria-describedby={error ? "story-error" : "example"}
-        onChange={() => {
+        maxLength={1500}
+        readOnly={pending}
+        value={storyText}
+        onChange={event => {
           setError("");
-          setIdeas([]);
+          setStoryText(event.target.value);
         }}
       />
       {error && <p role="alert" id="story-error" className="mt-2 text-sm text-[#b42318]">{error}</p>}
-      <button type="submit" className="mt-6 w-full rounded-[10px] px-4 py-3.5 font-semibold">
-        Temukan ide proyek
+      <button type="submit" disabled={pending} className="mt-6 w-full rounded-[10px] px-4 py-3.5 font-semibold disabled:opacity-70">
+        {pending ? "Menyiapkan ide\u2026" : initial && initial === storyText.trim() ? "Minta saran lain" : "Temukan ide proyek"}
+        {!pending && <Arrow />}
       </button>
-      <div role="status" className="mt-4 text-[15px] text-[#435574]">
-        {ideas.length ? (
-          <div className={styles.results} ref={node => node?.scrollIntoView({ block: "nearest" })}>
-            <p className="font-semibold">Contoh proyek web untuk pemula · Pratinjau</p>
-            <ul className="mt-2 list-disc space-y-1 pl-5">
-              {ideas.map(idea => <li key={idea}>{idea}</li>)}
-            </ul>
-          </div>
-        ) : <p className="text-center text-balance">Lihat contoh proyek web yang cocok untuk pemula.</p>}
-      </div>
+      <p className="mt-4 text-center text-[15px] text-[#435574]">
+        {initial ? <Link className="underline underline-offset-4" href="/proyek">Kembali ke pilihan proyek</Link>
+          : "Temukan tiga ide proyek web yang cocok untuk pemula."}
+      </p>
     </form>
   );
 }

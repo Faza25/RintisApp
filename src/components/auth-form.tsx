@@ -2,9 +2,28 @@
 
 import { useState, type FormEvent } from "react";
 import { authClient, isEmailError } from "@/lib/auth-client";
+import { AuthLayout } from "./auth-layout";
+import VerificationForm, { sendCode } from "./verification-form";
 import Link from "next/link";
 
-export default function AuthForm({ register }: { register: boolean }) {
+export default function AuthForm({ register, children }: { register: boolean; children: React.ReactNode }) {
+  const [verification, setVerification] = useState<{ email: string; error: string } | null>(null);
+  if (verification) return <VerificationForm {...verification} />;
+  return (
+    <AuthLayout register={register}
+      title={register ? "Daftar" : "Masuk"}
+      description={register ? "Mulai langkah pertamamu sekarang." : "Masuk ke akunmu untuk melanjutkan progres proyek."}
+    >
+      <Credentials register={register} verify={setVerification} />
+      {children}
+    </AuthLayout>
+  );
+}
+
+function Credentials({ register, verify }: {
+  register: boolean;
+  verify: (state: { email: string; error: string }) => void;
+}) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
   const [failure, setFailure] = useState("");
@@ -42,6 +61,13 @@ export default function AuthForm({ register }: { register: boolean }) {
       const { error } = register
         ? await authClient.signUp.email({ ...credentials, name: String(data.get("nickname")).trim() })
         : await authClient.signIn.email(credentials);
+      if ((register && !error) || error?.code === "OTP_DELIVERY_FAILED" || error?.code === "EMAIL_NOT_VERIFIED") {
+        const address = credentials.email.toLowerCase();
+        const failure = error?.code === "EMAIL_NOT_VERIFIED" ? await sendCode(address)
+          : error ? error.message || "Kode gagal dikirim. Coba kirim ulang." : "";
+        verify({ email: address, error: failure });
+        return;
+      }
       if (!error) {
         window.location.replace("/minat");
         return;

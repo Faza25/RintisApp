@@ -25,6 +25,27 @@ globalThis.fetch = async (input, options) => {
   }
   if (url !== "https://api.resend.com/emails") return originalFetch(input, options);
   const { to, text } = await new Request(input, options).json();
+  const otp = text.match(/Kode verifikasi Rintis kamu adalah (\d{6})/)?.[1];
+  if (otp) {
+    if (to[0] === "mode-uji@example.com") {
+      return Response.json({
+        name: "validation_error",
+        message: "You can only send testing emails to your own email address (pemilik@example.com).",
+      }, { status: 403 });
+    }
+    if (to[0] === "kedaluwarsa@example.com") {
+      await db.query(
+        'UPDATE rintis_auth.verification SET "expiresAt" = now() - interval \'1 minute\' WHERE identifier = $1',
+        ["email-verification-otp-" + to[0]],
+      );
+    }
+    if (to[0] === "gangguan@example.com" && !inbox.has(to[0])) {
+      inbox.set(to[0], { failed: true });
+      return Response.json({}, { status: 503 });
+    }
+    inbox.set(to[0], { otp });
+    return Response.json({ id: "test" });
+  }
   const link = text.match(/http:\/\/127\.0\.0\.1:3100\/\S+/)[0];
   const token = new URL(link).pathname.split("/").at(-1);
   const { rows } = await db.query(

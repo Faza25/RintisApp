@@ -2,7 +2,13 @@
 
 Platform belajar melalui proyek dan misi kecil.
 
-Better Auth mengelola akun email dan kata sandi serta sesi di PostgreSQL Supabase. Akun yang masuk membuka [Eksplorasi minat](http://localhost:3000/minat), tahap belajar pertama yang tersedia. Contoh proyek masih berasal dari daftar lokal. Cerita minat belum disimpan.
+Better Auth mengelola akun email dan kata sandi serta sesi di PostgreSQL Supabase. Akun baru membuka [Eksplorasi minat](http://localhost:3000/minat). Setelah cerita tersimpan, Rintis membuka [Pilihan proyek](http://localhost:3000/proyek) dengan tiga rekomendasi web dasar dari katalog lokal. Setiap kartu menjelaskan alasan dan hasil akhir. **Pilih proyek** menyimpan satu pilihan untuk akun yang masuk. Setelah memilih proyek, pengguna masuk ke [Kemampuan awal](http://localhost:3000/kemampuan-awal). Saat masuk kembali, Rintis membuka roadmap jika tersedia. Jika belum ada, pengguna kembali ke tahap penyiapan sesuai data yang sudah tersimpan.
+
+**Tambah konteks / saran lain** membuka kembali cerita. Ubah cerita untuk memperbarui rekomendasi atau pilih **Minta saran lain** untuk melihat alternatif. Mengirim ulang cerita mengganti daftar dan mengosongkan pilihan lama. Mengganti proyek juga mengosongkan jawaban kemampuan awal.
+
+Pada langkah ketiga, pilih satu dari tiga jawaban sesuai pengalamanmu. **Susun roadmap** menyimpan jawaban dan membuka [Roadmap](http://localhost:3000/roadmap). Tiga misi disusun dari templat lokal berdasarkan proyek dan kemampuan. Jalankan `npm run db:migrate` untuk menerapkan migrasi 004 pada lingkungan yang belum diperbarui.
+
+**Mulai misi pertama** membuka tantangan, contoh kode, dan cara memeriksa hasil. Setelah mencobanya di proyek sendiri, centang konfirmasi dan pilih **Tandai misi selesai**. **Lanjutkan misi** membuka misi pertama yang belum selesai. Setelah tiga misi selesai, halaman menampilkan ringkasan. Menyusun ulang proyek dan tingkat kemampuan yang sama pada daftar rekomendasi yang sama mempertahankan progres. Meminta rekomendasi baru memulai pilihan baru. Belum ada halaman riwayat roadmap.
 
 ## Pengembangan lokal
 
@@ -26,9 +32,13 @@ Salin pasangan variabel dari `.env.example` ke `.env.local`, isi nilainya dan mu
 
 Playwright memeriksa URL otorisasi serta pembatalan untuk ketiga penyedia dan menyimulasikan pendaftaran serta masuk ulang melalui GitHub. Untuk memeriksa kredensial asli, coba masuk dengan akun uji di setiap penyedia yang diaktifkan.
 
-## Pemulihan kata sandi
+## Verifikasi email dan pemulihan kata sandi
 
-Untuk mengaktifkan **Lupa kata sandi?** di halaman Masuk, isi `RESEND_API_KEY` dan `EMAIL_FROM` di konfigurasi server, lalu mulai ulang aplikasi. Gunakan alamat pengirim dari domain yang sudah diverifikasi di [Resend](https://resend.com/docs/api-reference/emails/send-email), misalnya `Rintis <akun@domainmu.id>`. Pastikan `BETTER_AUTH_URL` mengarah ke alamat aplikasi yang dapat dibuka penerima. Tanpa konfigurasi email, permintaan pemulihan mengembalikan 503. Daftar dan masuk tetap tersedia.
+Untuk mengaktifkan pendaftaran email dan **Lupa kata sandi?**, isi `RESEND_API_KEY` dan `EMAIL_FROM` di konfigurasi server, lalu mulai ulang aplikasi. Gunakan alamat pengirim dari domain yang sudah diverifikasi di [Resend](https://resend.com/docs/api-reference/emails/send-email), misalnya `Rintis <akun@domainmu.id>`. Pastikan `BETTER_AUTH_URL` mengarah ke alamat aplikasi yang dapat dibuka penerima. Tanpa konfigurasi email, pendaftaran dengan kata sandi, pengiriman ulang kode, dan permintaan pemulihan mengembalikan 503.
+
+Jika pengirim masih memakai `onboarding@resend.dev`, hanya alamat pemilik akun Resend yang bisa menerima email uji. Untuk penerima lain, [verifikasi domain di Resend](https://resend.com/domains), ganti `EMAIL_FROM` di `.env.local` dengan alamat pada domain tersebut, lalu mulai ulang server. Pastikan kunci API diizinkan mengirim dari domain itu. Gunakan **Masuk** untuk melanjutkan verifikasi akun yang sudah dibuat. Pengiriman ulang tidak mengatasi pembatasan domain.
+
+Setelah daftar, masukkan kode 6 angka dari email dalam 10 menit untuk membuka **Eksplorasi minat**. Setiap kode hanya bisa dipakai sekali dan dibatasi tiga percobaan. **Kirim ulang kode** mengganti kode sebelumnya. Jika halaman tertutup, gunakan **Masuk** dengan email dan kata sandi yang sudah didaftarkan. Akun lama yang emailnya belum terverifikasi juga akan diminta memasukkan kode saat masuk dengan kata sandi. Skema yang ada sudah mendukung verifikasi.
 
 Tautan berlaku 30 menit dan hanya bisa digunakan sekali. Setelah perubahan berhasil, pengguna harus masuk kembali. Pengiriman berlangsung di latar belakang. Periksa log server jika email gagal terkirim. Playwright menggunakan kotak masuk simulasi lokal.
 

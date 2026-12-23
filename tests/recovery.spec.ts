@@ -33,6 +33,10 @@ test("Pemulihan kata sandi lewat email dan pencabutan sesi lama", async ({ page,
     data: { email, password, name: "Dina" },
   });
   expect(signup.ok()).toBeTruthy();
+  const { otp } = await (await request.get("/__test/inbox", { params: { email } })).json();
+  const verified = await request.post("/api/auth/email-otp/verify-email", { data: { email, otp } });
+  expect(verified.ok()).toBeTruthy();
+  expect((await (await request.get("/api/auth/get-session")).json()).user.emailVerified).toBe(true);
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/login");
   await page.getByRole("link", { name: "Lupa kata sandi?" }).press("Enter");
@@ -47,7 +51,7 @@ test("Pemulihan kata sandi lewat email dan pencabutan sesi lama", async ({ page,
   await submit.click();
   await expect(page.getByRole("status")).toContainText("Jika email terdaftar");
   const inbox = async () => (await request.get("/__test/inbox", { params: { email } })).json();
-  await expect.poll(inbox).toBeTruthy();
+  await expect.poll(async () => (await inbox())?.link).toBeTruthy();
   const { link, seconds } = await inbox();
   expect(seconds).toBeGreaterThan(1770);
   expect(seconds).toBeLessThanOrEqual(1801);
